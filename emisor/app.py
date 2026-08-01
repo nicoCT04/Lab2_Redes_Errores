@@ -1,6 +1,7 @@
 import sys
 import os
 
+#Es para que encuentre los imports
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from emisor import presentacion, enlace, ruido, transmision
