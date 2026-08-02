@@ -1,0 +1,11 @@
+{
+  "name": "receptor-lab2-redes",
+  "version": "1.0.0",
+  "description": "Receptor del Laboratorio 2 de Redes (esquemas de deteccion y correccion de errores)",
+  "main": "app.js",
+  "private": true,
+  "scripts": {
+    "start": "node app.js",
+    "test": "node ../pruebas/test_receptor.js"
+  }
+}

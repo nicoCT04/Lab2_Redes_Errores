@@ -9,4 +9,5 @@ def decodificar(bits):
             break
         valor = int("".join(str(bit) for bit in grupo), 2)
         caracteres.append(chr(valor))
-    return "".join(caracteres)
+    # Los ceros de relleno que agregan los algoritmos aparecen como NUL al final
+    return "".join(caracteres).rstrip("\x00")

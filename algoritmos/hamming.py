@@ -24,7 +24,7 @@ def decode_block(block):
         status = "corregido"
 
     data_bits = [corrected[2], corrected[4], corrected[5], corrected[6]]
-    return data_bits, status
+    return data_bits, status, error_position
 
 
 def encode(bits):
@@ -38,15 +38,24 @@ def encode(bits):
     return encoded
 
 
-def decode(bits):
+def decode_detailed(bits):
+    """Igual que decode pero ademas devuelve las posiciones corregidas (1-indexadas
+    sobre la trama completa), que el receptor necesita para reportarlas."""
     if len(bits) % BLOCK_SIZE != 0:
         raise ValueError("La trama no es multiplo de 7 bits")
 
     decoded = []
+    positions = []
     overall_status = "sin_error"
     for start in range(0, len(bits), BLOCK_SIZE):
-        data_bits, status = decode_block(bits[start:start + BLOCK_SIZE])
+        data_bits, status, error_position = decode_block(bits[start:start + BLOCK_SIZE])
         if status == "corregido":
             overall_status = "corregido"
+            positions.append(start + error_position)
         decoded.extend(data_bits)
-    return decoded, overall_status
+    return decoded, overall_status, positions
+
+
+def decode(bits):
+    decoded, status, _ = decode_detailed(bits)
+    return decoded, status
